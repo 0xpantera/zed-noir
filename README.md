@@ -7,6 +7,10 @@ This extension now has a working local development loop with:
 - tree-sitter-based syntax highlighting
 - outline support for core Noir declarations
 - `nargo lsp` startup through the extension runtime
+- debugger adapter wiring for `nargo dap` (manual config, launch-only MVP)
+
+Debugger-specific notes and a sanitized `.zed/debug.json` example live in
+`DEBUG.md`.
 
 ## Workspace Layout
 

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shuklaayush/zed-noir/debug_adapter_schemas/noir.json",
+  "title": "Noir Debug Adapter Configuration",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "User-visible debug configuration label."
+    },
+    "adapter": {
+      "type": "string",
+      "description": "The Zed debug adapter id."
+    },
+    "request": {
+      "type": "string",
+      "enum": ["launch", "attach"],
+      "default": "launch",
+      "description": "DAP request kind. The current Noir MVP supports launch sessions."
+    },
+    "projectFolder": {
+      "type": "string",
+      "description": "Absolute path to the Nargo project to debug."
+    },
+    "package": {
+      "type": "string",
+      "description": "Optional package name within the Noir workspace."
+    },
+    "proverName": {
+      "type": "string",
+      "description": "Optional prover input name without the .toml extension."
+    },
+    "generateAcir": {
+      "type": "boolean",
+      "description": "Generate ACIR opcodes instead of unconstrained opcodes."
+    },
+    "skipInstrumentation": {
+      "type": "boolean",
+      "description": "Compile without variable instrumentation."
+    },
+    "testName": {
+      "type": "string",
+      "description": "Optional test function name or unambiguous substring to debug."
+    },
+    "oracleResolver": {
+      "type": "string",
+      "description": "Optional JSON-RPC URL used to resolve oracle calls."
+    }
+  },
+  "required": ["projectFolder"]
+}
